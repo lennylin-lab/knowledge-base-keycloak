@@ -29,3 +29,11 @@ Use short, Conventional Commit-style subjects, such as `feat: update Keycloak im
 ## Runtime Configuration
 
 Use `.env.example` for local settings and keep real credentials in the deployment environment. Follow the Turnstile setup in `README.md` when changing realm authentication flows or CSP.
+
+## Cross-Workspace Docs
+
+Cross-repo architecture and change handoffs live in `../knowledge-base-docs/`. Read `../knowledge-base-docs/architecture.md` when checking system topology or boundaries, and follow `../knowledge-base-docs/README.md` for document templates and `list.md` conventions.
+
+- **Incoming adaptations**: Check `../knowledge-base-docs/subsystems/keycloak/list.md` for unchecked `- [ ]` entries and read the linked dated doc (`<YYYY-MM-DD>/<slug>.md`). Complete and verify the adaptation from those self-contained docs without reading sibling repos' source, then mark the item `- [x]` in `list.md`.
+- **Outgoing changes**: Whenever changes here alter Keycloak base version, installed SPIs (such as Cloudflare Turnstile), `kb` theme names/behavior, image layout/ports/health checks, or runtime realm/CSP prerequisites affecting another subsystem (`deploy`, `server`, `flutter`, `database`), write a self-contained change note at `../knowledge-base-docs/subsystems/<target>/<YYYY-MM-DD>/<slug>.md` and add an unchecked `- [ ]` entry under `## <YYYY-MM-DD>` in `../knowledge-base-docs/subsystems/<target>/list.md` for every affected target.
+- **Boundary**: Describe only this repository's own changes, external contracts, compatibility, and verification steps in enough detail for consumers to adapt without reading this repo's source. Keep sibling repositories' source unread and leave their internal implementation changes to them.
